@@ -47,7 +47,7 @@ uhd::usrp::multi_usrp::get_tx_freq();
 scm::sc2430::set_rx_frequency();
 scm::sc2430::get_rx_frequency();
 scm::sc2430::set_tx_frequency();
-scm::sc2430::set_rx_frequency();
+scm::sc2430::get_tx_frequency();
 ```
 
 ### 5G/NR Bands
