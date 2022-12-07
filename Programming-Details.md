@@ -57,6 +57,24 @@ The SCM filter selection is designed and optimized for the following 5G/NR bands
 n39, n34, n38, n40, n41, n46, n47, n48, n77, n78, n79, n96
 ```
 
+### Manual Control
+The frequency-specified filter selection can be optionally overridden. This enables manual control of the filter selection.
+
+For example, disable the 5G/NR band filter and enable the 'bypass' path for all frequencies:
+
+```c++
+// For Multi USRP
+uhd::tune_request_t request(2350e6);        // Sets the radio frequency
+request.args = "band=bypass";               // Sets band filter to 'bypass'
+usrp->set_rx_freq(request, 0);              // Programs the frequency and bypasses the band filter
+usrp->set_rx_freq(2350e6, 0);               // Programs the frequency and restores the default NR band filter selection, 'n40'
+// For RFNoC, use SC2430
+scm->set_rx_tune_args("band=bypass", 0);    // Sets band filter to 'bypass'
+scm->set_rx_frequency(2350e6, 0);           // Programs the radio frequency and bypasses the band filter
+scm->set_rx_tune_args("", 0);               // Restores the default NR band filter selection, 'n40'
+scm->set_rx_frequency(2350e6, 0);           // Programs the frequency and the default NR band filter, 'n40'
+```
+
 ## Gain Control
 The SCM provides additional gain to further amplify or attenuate the TX and RX signals. When setting the *Gain* or *[Power Reference](https://files.ettus.com/manual/page_power.html)*, the SC2430 extension distributes the gain between the SCM and X410 to ensure the best performance is achieved.
 
