@@ -67,11 +67,11 @@ For example, disable the 5G/NR band filter and enable the 'bypass' path for all 
 uhd::tune_request_t request(2350e6);        // Sets the radio frequency
 request.args = "band=bypass";               // Sets band filter to 'bypass'
 usrp->set_rx_freq(request, 0);              // Programs the frequency and bypasses the band filter
-usrp->set_rx_freq(2350e6, 0);               // Programs the frequency and restores the default NR band filter selection, 'n40'
+usrp->set_rx_freq(2350e6, 0);               // Programs the frequency and restores the default NR band filter, 'n40'
 // For RFNoC, use SC2430
 scm->set_rx_tune_args("band=bypass", 0);    // Sets band filter to 'bypass'
 scm->set_rx_frequency(2350e6, 0);           // Programs the radio frequency and bypasses the band filter
-scm->set_rx_tune_args("", 0);               // Restores the default NR band filter selection, 'n40'
+scm->set_rx_tune_args("", 0);               // Restores the default NR band filter, 'n40'
 scm->set_rx_frequency(2350e6, 0);           // Programs the frequency and the default NR band filter, 'n40'
 ```
 
