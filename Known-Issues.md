@@ -1,0 +1,35 @@
+## Python Applications
+When executing a Python application with UHD Extensions installed, it is required to first pre-load the extension libraries. Additionally, the UHD library must be loaded to ensure the exported symbols required by the extension libraries can be resolved.
+
+The following is the recommended command to pre-load UHD and the extension library.
+```console
+export LD_PRELOAD=[UHD_PREFIX]/lib/libuhd.so:/[UHD_PREFIX]/lib/libsc2430.so:${LD_PRELOAD}
+```
+
+The following error is observed if the extension library is not pre-loaded:
+> Error: EnvironmentError: OSError: dlopen failed to load "[UHD_PREFIX]/lib/libsc2430.so"
+
+The following error is observed when pre-loading the extension library without first loading libuhd.so:
+> /usr/bin/python3: symbol lookup error: [UHD_PREFIX]/lib/libsc2430.so: undefined symbol: <name_of_symbol>
+
+## X410 SPI Communication
+### Lockup Error
+The X410 has a bug where the SPI interface can lock up preventing successful communication with the SC2430 via the front panel HDMI/GPIO connector. NI/Ettus has been made aware of this issue.
+
+When communication with the SC2430 fails, the following runtime error is reported from UHD:
+> Error: RuntimeError: [sc2430] SPI communication failed! Read PID: 0xffff Expected: 0x901
+
+#### Workaround
+Reprogram the X410 FPGA until successful SPI communication is achieved. This may take several attempts.
+```console
+# Reprogram the X410 FPGA
+uhd_image_loader --args type=x4xx,addr=<maintenance address> --fpga-path [UHD_PREFIX]/share/uhd/images/<fpga_bitstream>
+# Run an application, to verify SPI communication
+[UHD_PREFIX]/lib/uhd/examples/latency_test --args extension=sc2430
+```
+
+### Dropped Transactions
+The X410/UHD has a bug where SPI transactions are dropped if received in quick succession. This results in unreliable communication with the SC2430. NI/Ettus has been made aware of this issue.
+
+#### Workaround
+As a short-term [solution](https://github.com/SignalCraftTechnologies/SC2430-UHDExtension/commit/3d78f1fa1673ca220b228c4eabbaac4e02a71b1c) to ensure reliable communication, SPI transaction readbacks have been enabled to provide throttling. The consequence of this workaround is an increase in latency (~3 orders of magnitude) when performing successive SPI write transactions.
