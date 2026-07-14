@@ -13,6 +13,10 @@ The following error is observed when pre-loading the extension library without f
 > /usr/bin/python3: symbol lookup error: [UHD_PREFIX]/lib/libsc2430.so: undefined symbol: <name_of_symbol>
 
 ## X410 SPI Communication
+### UHD 4.10 SPI Peripherals limited to 2 at a time
+The UHD 4.10 release has a separate issue on the X410 where only two SPI peripherals can be used at a time, with the SC2430 utilizing four for normal operation.
+https://github.com/EttusResearch/uhd/issues/929
+
 ### Lockup Error
 The X410 has a bug where the SPI interface can lock up preventing successful communication with the SC2430 via the front panel HDMI/GPIO connector.
 
