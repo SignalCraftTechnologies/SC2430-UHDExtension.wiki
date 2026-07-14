@@ -14,7 +14,7 @@ The following error is observed when pre-loading the extension library without f
 
 ## X410 SPI Communication
 ### UHD 4.10 SPI Peripherals limited to 2 at a time
-The UHD 4.10 release has a separate issue on the X410 where only two SPI peripherals can be used at a time, with the SC2430 utilizing four for normal operation.
+The UHD 4.10 release has a separate issue on the X410 where only two SPI peripherals can be used at a time, with the SC2430 utilizing four for normal operation.  This issue shows up as an error upon creation of the extension for radio Slot B returning a PID of 0x0, where it expects 0x901
 https://github.com/EttusResearch/uhd/issues/929
 
 ### Lockup Error
